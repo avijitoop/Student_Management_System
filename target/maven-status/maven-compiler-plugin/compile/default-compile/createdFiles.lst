@@ -1,7 +1,11 @@
 com\student\model\Person.class
+com\student\service\AuthService.class
 com\student\Main.class
 com\student\view\StudentDashboard$1.class
+com\student\view\LoginFrame.class
 com\student\DBConnection.class
+com\student\view\StudentProfileDashboard.class
 com\student\model\Student.class
 com\student\view\StudentDashboard.class
 com\student\service\StudentService.class
+com\student\AdminSetup.class

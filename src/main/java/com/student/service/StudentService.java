@@ -8,17 +8,27 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.mindrot.jbcrypt.BCrypt;
+
 import com.student.DBConnection;
 import com.student.model.Student;
 
 public class StudentService {
 
-    // Add Student
+    // Add Student with Default Login Password
     public void addStudent(Student student) throws SQLException {
 
         String sql = "INSERT INTO students "
-                + "(student_id, name, age, gender, department, email, phone) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                + "(student_id, name, age, gender, department, email, phone, password_hash) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+        String defaultPassword = "Student@123";
+
+        // Encrypt Password using BCrypt
+        String hashedPassword = BCrypt.hashpw(
+                defaultPassword,
+                BCrypt.gensalt(12)
+        );
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -30,6 +40,7 @@ public class StudentService {
             ps.setString(5, student.getDepartment());
             ps.setString(6, student.getEmail());
             ps.setString(7, student.getPhone());
+            ps.setString(8, hashedPassword);
 
             ps.executeUpdate();
         }
@@ -47,7 +58,6 @@ public class StudentService {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-
                 students.add(mapStudent(rs));
             }
         }
@@ -79,7 +89,6 @@ public class StudentService {
             try (ResultSet rs = ps.executeQuery()) {
 
                 while (rs.next()) {
-
                     students.add(mapStudent(rs));
                 }
             }
